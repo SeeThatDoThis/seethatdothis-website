@@ -147,7 +147,7 @@ footer.site nav a:first-child { margin-left: 0; }
 
 /* 404 */
 .notfound { text-align: center; padding: 80px 0 110px; }
-.notfound img { width: 120px; height: 120px; border-radius: 26px; }
+.notfound img { width: 120px; height: 120px; }
 .notfound .cta { justify-content: center; }
 
 @media (max-width: 960px) {
