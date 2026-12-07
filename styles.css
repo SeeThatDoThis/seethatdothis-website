@@ -69,14 +69,6 @@ header.site { display: flex; align-items: center; gap: 16px; padding-top: 18px; 
 nav.site { margin-left: auto; display: flex; }
 nav.site a { color: var(--muted); text-decoration: none; margin-left: 24px; font-weight: 600; }
 nav.site a:hover { color: var(--ink); }
-.theme-toggle {
-  width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0;
-}
-.theme-toggle svg { width: 19px; height: 19px; }
-.theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .moon { display: none; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; padding-top: 48px; padding-bottom: 88px; }
@@ -165,4 +157,23 @@ footer.site nav a:first-child { margin-left: 0; }
 @media (max-width: 520px) {
   .hud { flex-direction: column; gap: 4px; }
   .hud .to { display: none; }
+}
+
+/* Color theme switch: System / Light / Dark, the same switch as browsedark.com (theme.js) */
+.theme-switch {
+  flex: none; display: flex; gap: 2px; padding: 3px; margin-left: 8px;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+}
+.theme-switch button {
+  display: grid; place-items: center; width: 34px; height: 32px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+.theme-switch button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.theme-switch svg { width: 18px; height: 18px; }
+@media (max-width: 600px) {
+  .theme-switch { padding: 2px; margin-left: 0; }
+  .theme-switch button { width: 28px; height: 28px; }
+  .theme-switch svg { width: 16px; height: 16px; }
 }
